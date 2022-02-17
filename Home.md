@@ -26,12 +26,8 @@ Se procede entonces a describir cada una de las variables:
  
 ### Modelado de variables
 
-Como se mencionó anteriormente, todas las variables, excepto la variable de tiempo, venían en forma de texto (string). Se procedió a modificar las variables que incluían el salario y las compensaciones para poder trabajar con ellas, además, se crearon tres nuevas variables para realizar la conversión de las divisas a pesos colombianos: una variable para salario en COP, una para compensaciones en COP y una variable total. Se respetaron los nombres de las variables y optó por llamárseles SalannCOP, CompCOP y TotalCOP. Respecto a las variables **Country** y **City**, en miras a que había inexactitudes en los nombres de las observaciones, se crearon dos variables de prubea **lcountry** y **lcity** para realizar en ellas el modelado de los datos y mantener las variables primarias sin modificación.
+Como se mencionó anteriormente, todas las variables, excepto la variable de tiempo, venían en forma de texto (string). Se procedió a modificar las variables que incluían el salario y las compensaciones para poder trabajar con ellas, además, se crearon tres nuevas variables para realizar la conversión de las divisas a pesos colombianos: una variable para salario en COP, una para compensaciones en COP y una variable total. Se respetaron los nombres de las variables y optó por llamárseles SalannCOP, CompCOP y TotalCOP. Respecto a las variables **Country** y **City**, en miras a que había inexactitudes en los nombres de las observaciones, se crearon dos variables de prubea **lcountry** y **lcity** para realizar en ellas el modelado de los datos y mantener las variables primarias sin modificación. A continuación se explica el proceso de modelado.
 
-Variables luego de modeladas. Durante el modelado, ustedes pueden cambiar el nombre de las variables, las pueden dejar en inglés o traducirlas al español. En cualquier caso, por buena práctica, decidan qué idioma van a usar y sean consistentes con esa decisión en todas las variables: 
-
-Tipo de variable. 
-
-Descripción corta, máximo 1 párrafo. 
+# Proceso de modelado
 
 Describir paso a paso lo que una persona debería hacer para actualizar los datos y aplicar el modelado que han diseñado. Piensen esta sección como una ayuda a alguien que los va a reemplazar en el trabajo y ésta persona debe entender con precisión cómo replicar lo que diseñaron. Este paso a paso asume que la estructura de la base de datos original no cambia en nuevas versiones. Puede ser tan detallada como ustedes quieran, pero debe ser muy claro cómo crear los nuevos campos y procedimientos para limpiar. 
