@@ -30,23 +30,27 @@ Como se mencionó anteriormente, todas las variables, excepto la variable de tie
 
 #### Proceso de modelado
 
-El proceso de limpieza de los datos se realizó a través del software STATA. En primer lugar, se generaron las variables **lcountry** y **lcity** con un comando que convierte cada una de las letras de las observaciones originales en minúscula. A continuación, se procede a modificar cualquier caracter especial (tildes, diéresis, etc) que afecte a las vocales, de manera que los nombres de los países y ciudades puedan ser homogeneizados; además, también se eliminan los espacios y las comas entre palabras. Para realizar estos cambios, en su mayoría se hizo uso del comando _for each_.
+El proceso de limpieza de los datos se realizó a través del software STATA. En primer lugar, se generaron las variables **lcountry** y **lcity** con un comando que convierte cada una de las letras de las observaciones originales en minúscula. El proceso es el mismo para las dos variables. A continuación, se procede a modificar cualquier caracter especial (tildes, diéresis, etc) que afecte a las vocales, de manera que los nombres de los países y ciudades puedan ser homogeneizados; además, también se eliminan los espacios y las comas entre palabras. Para realizar estos cambios, en su mayoría se hizo uso del comando _for each_.
 
 Posteriormente se genera un identificador de los nombres a partir de su inicial y las vocales y consonantes que posee la palabra. Dicha identificación se hace con el comando _soundex_. Una vez realizada la identificación la propuesta de homogeneización de las observaciones es que cada identificador único tome el nombre de la primera observación. Debido a que no hay plena seguridad de que la primera observación sea la correcta se hace un barrido por las observaciones y se modifican aquellas que posean caracteres especiales ("-", "/", "()", "remote", ".") de manera que las observaciones queden unificadas y aquellas que no corresponden, tales como missing values o errores en el diligenciamiento, no sean tenidas en cuenta al momento de armonizar el nombre contenido en la observación, teniendo en cuenta el primer valor. Para realizar estos cambios se hizo uso de los comandos replace, bysort, y split.
 
 Ejemplo:
-`gen newvar=soundex(lcity),  length(5)
-bysort newvar : replace lcity= lcity[1]
-gen lcityprueba=  strpos(lcity, "remote") > 0
-gen lcityprueba1=  strpos(lcity, "-") > 0
-gen lcityprueba2=  strpos(lcity, "(") > 0
-replace lcity = substr(lcity, 1, strpos(lcity, "/remote") - 1)  if strpos(lcity, "/remote")
-replace lcity = substr(lcity, 1, strpos(lcity, "-remote") - 1)  if strpos(lcity, "-remote")
-replace lcity = substr(lcity, 1, strpos(lcity, "/") - 1)  if strpos(lcity, "/")
-replace lcity="." if lcity=="na"
-replace lcity="." if lcity=="national"
-replace lcity="." if lcity=="n"
+`gen newvar=soundex(lcity),  length(5) \
+bysort newvar : replace lcity= lcity[1] \
+gen lcityprueba=  strpos(lcity, "remote") > 0 \
+gen lcityprueba1=  strpos(lcity, "-") > 0 \
+gen lcityprueba2=  strpos(lcity, "(") > 0 \
+replace lcity = substr(lcity, 1, strpos(lcity, "/remote") - 1)  if strpos(lcity, "/remote") \
+replace lcity = substr(lcity, 1, strpos(lcity, "-remote") - 1)  if strpos(lcity, "-remote") \
+replace lcity = substr(lcity, 1, strpos(lcity, "/") - 1)  if strpos(lcity, "/") \
+replace lcity="." if lcity=="na" \
+replace lcity="." if lcity=="national" \
+replace lcity="." if lcity=="n" \
 replace lcity="." if lcity=="n/a"`
+
+Cabe destacar que el proceso de identificación de observaciones erróneas resulta algo complejo en cuanto a que, si bien con nombres como "remote" resulta fácil identificar y modificar la observación, existen combinaciones tales como "asmallvillageinokinawaprefecture(sorry", que dificultan la identificación. Por esta razón, hay un fuerte trabajo de revisión por medio de los identificadores y pruebas de caracteres, pero además manual.
+
+En el caso de los países la única diferencia se da en la asignación de nombres según el orden
 
 
 
