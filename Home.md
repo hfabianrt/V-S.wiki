@@ -66,40 +66,40 @@ Código:
 
 `foreach v of varlist SalannCOP CompCOP{`\ 
     
-	> `replace `v'= `v' * 2811.17 if Currency == "AUD" | Currencyother == "AUD"`\
-> 	`replace `v'= `v' * 3939.66 if Currency == "USD" | Currencyother == "USD" `\
->         `replace `v'= `v' * 5341.79 if Currency == "GBP" | Currencyother == "GBP"`\
-> 	`replace `v'= `v' * 3094.36 if Currency == "CAD" | Currencyother == "CAD"`\
-> 	`replace `v'= `v' * 4254.71 if Currency == "CHF" | Currencyother == "CHF"`\
-> 	`replace `v'= `v' * 4471.99 if Currency == "EUR" | Currencyother == "EUR"`\
-> 	`replace `v'= `v' * 505.05 if Currency == "HKD" | Currencyother == "HKD"`\
-> 	`replace `v'= `v' * 34.13 if Currency == "JPY" | Currencyother == "JPY"`\
-> 	`replace `v'= `v' * 421.88 if Currency == "SEK" | Currencyother == "SEK"`\
-> 	`replace `v'= `v' * 258.93 if Currency == "ZAR" | Currencyother == "ZAR"`\
-> 	`replace `v'= `v' * 37.10 if Currency == "Other" & Currencyother == "ARS"`\
-> 	`replace `v'= `v' * 45.81 if Currency == "Other" & Currencyother == "BDT"`\
-> 	`replace `v'= `v' * 749.92 if Currency == "Other" & Currencyother == "BRL"`\
-> 	`replace `v'= `v' * 619.97 if Currency == "Other" & Currencyother == "CNY"`\
-> 	`replace `v'= `v' * 182.03 if Currency == "Other" & Currencyother == "CZK"`\
-> 	`replace `v'= `v' * 600.97 if Currency == "Other" & Currencyother == "DKK"`\
-> 	`replace `v'= `v' * 593.68 if Currency == "Other" & Currencyother == "HRK"`\
-> 	`replace `v'= `v' * 0.27 if Currency == "Other" & Currencyother == "IDR"`\
-> 	`replace `v'= `v' * 1217.58 if Currency == "Other" & Currencyother == "ILS"`\
-> 	`replace `v'= `v' * 52.08 if Currency == "Other" & Currencyother == "INR"`\
-> 	`replace `v'= `v' * 3.28 if Currency == "Other" & Currencyother == "KRW"`\
-> 	`replace `v'= `v' * 19.45 if Currency == "Other" & Currencyother == "LKR"`\
-> 	`replace `v'= `v' * 191.78 if Currency == "Other" & Currencyother == "MXN"`\
-> 	`replace `v'= `v' * 940.37 if Currency == "Other" & Currencyother == "MYR"`\
-> 	`replace `v'= `v' * 444.40 if Currency == "Other" & Currencyother == "NOK"`\
-> 	`replace `v'= `v' * 2620.06 if Currency == "Other" & Currencyother == "NZD"`\
-> 	`replace `v'= `v' * 76.84 if Currency == "Other" & Currencyother == "PHP"`\
-> 	`replace `v'= `v' * 978.31 if Currency == "Other" & Currencyother == "PLN"`\
-> 	`replace `v'= `v' * 1050.10 if Currency == "Other" & Currencyother == "SAR"`\
-> 	`replace `v'= `v' * 2923.96 if Currency == "Other" & Currencyother == "SGD"`\
-> 	`replace `v'= `v' * 141.16 if Currency == "Other" & Currencyother == "TWD"`\
-> 	`replace `v'= `v' * 120.41 if Currency == "Other" & Currencyother == "THB"`\
-> 	`replace `v'= `v' * 291.39 if Currency == "Other" & Currencyother == "TRY"`\
-> 	`replace `v'= `v' * 579.60 if Currency == "Other" & Currencyother == "TTD"`\
+> `replace `v'= `v' * 2811.17 if Currency == "AUD" | Currencyother == "AUD"`\
+> `replace `v'= `v' * 3939.66 if Currency == "USD" | Currencyother == "USD" `\
+> `replace `v'= `v' * 5341.79 if Currency == "GBP" | Currencyother == "GBP"`\
+> `replace `v'= `v' * 3094.36 if Currency == "CAD" | Currencyother == "CAD"`\
+> `replace `v'= `v' * 4254.71 if Currency == "CHF" | Currencyother == "CHF"`\
+> `replace `v'= `v' * 4471.99 if Currency == "EUR" | Currencyother == "EUR"`\
+> `replace `v'= `v' * 505.05 if Currency == "HKD" | Currencyother == "HKD"`\
+> `replace `v'= `v' * 34.13 if Currency == "JPY" | Currencyother == "JPY"`\
+> `replace `v'= `v' * 421.88 if Currency == "SEK" | Currencyother == "SEK"`\
+> `replace `v'= `v' * 258.93 if Currency == "ZAR" | Currencyother == "ZAR"`\
+> `replace `v'= `v' * 37.10 if Currency == "Other" & Currencyother == "ARS"`\
+> `replace `v'= `v' * 45.81 if Currency == "Other" & Currencyother == "BDT"`\
+> `replace `v'= `v' * 749.92 if Currency == "Other" & Currencyother == "BRL"`\
+> `replace `v'= `v' * 619.97 if Currency == "Other" & Currencyother == "CNY"`\
+> `replace `v'= `v' * 182.03 if Currency == "Other" & Currencyother == "CZK"`\
+> `replace `v'= `v' * 600.97 if Currency == "Other" & Currencyother == "DKK"`\
+> `replace `v'= `v' * 593.68 if Currency == "Other" & Currencyother == "HRK"`\
+> `replace `v'= `v' * 0.27 if Currency == "Other" & Currencyother == "IDR"`\
+> `replace `v'= `v' * 1217.58 if Currency == "Other" & Currencyother == "ILS"`\
+> `replace `v'= `v' * 52.08 if Currency == "Other" & Currencyother == "INR"`\
+> `replace `v'= `v' * 3.28 if Currency == "Other" & Currencyother == "KRW"`\
+> `replace `v'= `v' * 19.45 if Currency == "Other" & Currencyother == "LKR"`\
+> `replace `v'= `v' * 191.78 if Currency == "Other" & Currencyother == "MXN"`\
+> `replace `v'= `v' * 940.37 if Currency == "Other" & Currencyother == "MYR"`\
+> `replace `v'= `v' * 444.40 if Currency == "Other" & Currencyother == "NOK"`\
+> `replace `v'= `v' * 2620.06 if Currency == "Other" & Currencyother == "NZD"`\
+> `replace `v'= `v' * 76.84 if Currency == "Other" & Currencyother == "PHP"`\
+> `replace `v'= `v' * 978.31 if Currency == "Other" & Currencyother == "PLN"`\
+> `replace `v'= `v' * 1050.10 if Currency == "Other" & Currencyother == "SAR"`\
+> `replace `v'= `v' * 2923.96 if Currency == "Other" & Currencyother == "SGD"`\
+> `replace `v'= `v' * 141.16 if Currency == "Other" & Currencyother == "TWD"`\
+> `replace `v'= `v' * 120.41 if Currency == "Other" & Currencyother == "THB"`\
+> `replace `v'= `v' * 291.39 if Currency == "Other" & Currencyother == "TRY"`\
+> `replace `v'= `v' * 579.60 if Currency == "Other" & Currencyother == "TTD"`
 	
 `}`\
 
