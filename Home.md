@@ -37,16 +37,16 @@ Posteriormente se genera un identificador de los nombres a partir de su inicial 
 Ejemplo:
 `gen newvar=soundex(lcity),  length(5)` \
 `bysort newvar : replace lcity= lcity[1]` \
-gen lcityprueba=  strpos(lcity, "remote") > 0 \
-gen lcityprueba1=  strpos(lcity, "-") > 0 \
-gen lcityprueba2=  strpos(lcity, "(") > 0 \
-replace lcity = substr(lcity, 1, strpos(lcity, "/remote") - 1)  if strpos(lcity, "/remote") \
-replace lcity = substr(lcity, 1, strpos(lcity, "-remote") - 1)  if strpos(lcity, "-remote") \
-replace lcity = substr(lcity, 1, strpos(lcity, "/") - 1)  if strpos(lcity, "/") \
-replace lcity="." if lcity=="na" \
-replace lcity="." if lcity=="national" \
-replace lcity="." if lcity=="n" \
-replace lcity="." if lcity=="n/a"`
+`gen lcityprueba=  strpos(lcity, "remote") > 0` \
+`gen lcityprueba1=  strpos(lcity, "-") > 0` \
+`gen lcityprueba2=  strpos(lcity, "(") > 0` \
+`replace lcity = substr(lcity, 1, strpos(lcity, "/remote") - 1)  if strpos(lcity, "/remote")` \
+`replace lcity = substr(lcity, 1, strpos(lcity, "-remote") - 1)  if strpos(lcity, "-remote")` \
+`replace lcity = substr(lcity, 1, strpos(lcity, "/") - 1)  if strpos(lcity, "/")` \
+`replace lcity="." if lcity=="na"` \
+`replace lcity="." if lcity=="national"` \
+`replace lcity="." if lcity=="n"` \
+`replace lcity="." if lcity=="n/a"`
 
 Cabe destacar que el proceso de identificación de observaciones erróneas resulta algo complejo en cuanto a que, si bien con nombres como "remote" resulta fácil identificar y modificar la observación, existen combinaciones tales como "asmallvillageinokinawaprefecture(sorry", que dificultan la identificación. Por esta razón, hay un fuerte trabajo de revisión por medio de los identificadores y pruebas de caracteres, pero además manual.
 
