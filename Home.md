@@ -35,8 +35,8 @@ El proceso de limpieza de los datos se realizó a través del software STATA. En
 Posteriormente se genera un identificador de los nombres a partir de su inicial y las vocales y consonantes que posee la palabra. Dicha identificación se hace con el comando _soundex_. Una vez realizada la identificación la propuesta de homogeneización de las observaciones es que cada identificador único tome el nombre de la primera observación. Debido a que no hay plena seguridad de que la primera observación sea la correcta se hace un barrido por las observaciones y se modifican aquellas que posean caracteres especiales ("-", "/", "()", "remote", ".") de manera que las observaciones queden unificadas y aquellas que no corresponden, tales como missing values o errores en el diligenciamiento, no sean tenidas en cuenta al momento de armonizar el nombre contenido en la observación, teniendo en cuenta el primer valor. Para realizar estos cambios se hizo uso de los comandos replace, bysort, y split.
 
 Ejemplo:
-`gen newvar=soundex(lcity),  length(5) \
-bysort newvar : replace lcity= lcity[1] \
+`gen newvar=soundex(lcity),  length(5)` \
+`bysort newvar : replace lcity= lcity[1]` \
 gen lcityprueba=  strpos(lcity, "remote") > 0 \
 gen lcityprueba1=  strpos(lcity, "-") > 0 \
 gen lcityprueba2=  strpos(lcity, "(") > 0 \
@@ -50,8 +50,5 @@ replace lcity="." if lcity=="n/a"`
 
 Cabe destacar que el proceso de identificación de observaciones erróneas resulta algo complejo en cuanto a que, si bien con nombres como "remote" resulta fácil identificar y modificar la observación, existen combinaciones tales como "asmallvillageinokinawaprefecture(sorry", que dificultan la identificación. Por esta razón, hay un fuerte trabajo de revisión por medio de los identificadores y pruebas de caracteres, pero además manual.
 
-En el caso de los países la única diferencia se da en la asignación de nombres según el orden
+En el caso de los países la única diferencia se da en la asignación de nombres según el orden. ¿Qué quiere decir esto? Bien, hay nombres como **"usa"** que poseen muchas formas de llamarlo, es decir, puede ser llamado "United States of America", "The United States of America", etc. Esto representa un problema en cuanto a que el identificador siempre tiene en cuenta la primera letra de la palabra. Así que a través de un replace se hacen los ajustes para homogeneizar los nombres después de verificar con el comando _list_ las posibles diferencias.
 
-
-
- Describir paso a paso lo que una persona debería hacer para actualizar los datos y aplicar el modelado que han diseñado. Piensen esta sección como una ayuda a alguien que los va a reemplazar en el trabajo y ésta persona debe entender con precisión cómo replicar lo que diseñaron. Este paso a paso asume que la estructura de la base de datos original no cambia en nuevas versiones. Puede ser tan detallada como ustedes quieran, pero debe ser muy claro cómo crear los nuevos campos y procedimientos para limpiar. 
