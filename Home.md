@@ -64,7 +64,7 @@ Luego de esto, a partir de un criterio propio se decidió no tener en cuenta cua
 
 Código:
 
-`foreach v of varlist SalannCOP CompCOP{`\ 
+`foreach v of varlist SalannCOP CompCOP{`
     
 > `replace `v'= `v' * 2811.17 if Currency == "AUD" | Currencyother == "AUD"`\
 > `replace `v'= `v' * 3939.66 if Currency == "USD" | Currencyother == "USD" `\
@@ -101,5 +101,5 @@ Código:
 > `replace `v'= `v' * 291.39 if Currency == "Other" & Currencyother == "TRY"`\
 > `replace `v'= `v' * 579.60 if Currency == "Other" & Currencyother == "TTD"`
 	
-`}`\
+`}`
 
