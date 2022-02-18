@@ -30,4 +30,24 @@ Como se mencionó anteriormente, todas las variables, excepto la variable de tie
 
 #### Proceso de modelado
 
-Describir paso a paso lo que una persona debería hacer para actualizar los datos y aplicar el modelado que han diseñado. Piensen esta sección como una ayuda a alguien que los va a reemplazar en el trabajo y ésta persona debe entender con precisión cómo replicar lo que diseñaron. Este paso a paso asume que la estructura de la base de datos original no cambia en nuevas versiones. Puede ser tan detallada como ustedes quieran, pero debe ser muy claro cómo crear los nuevos campos y procedimientos para limpiar. 
+El proceso de limpieza de los datos se realizó a través del software STATA. En primer lugar, se generaron las variables **lcountry** y **lcity** con un comando que convierte cada una de las letras de las observaciones originales en minúscula. A continuación, se procede a modificar cualquier caracter especial (tildes, diéresis, etc) que afecte a las vocales, de manera que los nombres de los países y ciudades puedan ser homogeneizados; además, también se eliminan los espacios y las comas entre palabras. Para realizar estos cambios, en su mayoría se hizo uso del comando _for each_.
+
+Posteriormente se genera un identificador de los nombres a partir de su inicial y las vocales y consonantes que posee la palabra. Dicha identificación se hace con el comando _soundex_. Una vez realizada la identificación la propuesta de homogeneización de las observaciones es que cada identificador único tome el nombre de la primera observación. Debido a que no hay plena seguridad de que la primera observación sea la correcta se hace un barrido por las observaciones y se modifican aquellas que posean caracteres especiales ("-", "/", "()", "remote", ".") de manera que las observaciones queden unificadas y aquellas que no corresponden, tales como missing values o errores en el diligenciamiento, no sean tenidas en cuenta al momento de armonizar el nombre contenido en la observación, teniendo en cuenta el primer valor. Para realizar estos cambios se hizo uso de los comandos replace, bysort, y split.
+
+Ejemplo:
+`gen newvar=soundex(lcity),  length(5)
+bysort newvar : replace lcity= lcity[1]
+gen lcityprueba=  strpos(lcity, "remote") > 0
+gen lcityprueba1=  strpos(lcity, "-") > 0
+gen lcityprueba2=  strpos(lcity, "(") > 0
+replace lcity = substr(lcity, 1, strpos(lcity, "/remote") - 1)  if strpos(lcity, "/remote")
+replace lcity = substr(lcity, 1, strpos(lcity, "-remote") - 1)  if strpos(lcity, "-remote")
+replace lcity = substr(lcity, 1, strpos(lcity, "/") - 1)  if strpos(lcity, "/")
+replace lcity="." if lcity=="na"
+replace lcity="." if lcity=="national"
+replace lcity="." if lcity=="n"
+replace lcity="." if lcity=="n/a"`
+
+
+
+ Describir paso a paso lo que una persona debería hacer para actualizar los datos y aplicar el modelado que han diseñado. Piensen esta sección como una ayuda a alguien que los va a reemplazar en el trabajo y ésta persona debe entender con precisión cómo replicar lo que diseñaron. Este paso a paso asume que la estructura de la base de datos original no cambia en nuevas versiones. Puede ser tan detallada como ustedes quieran, pero debe ser muy claro cómo crear los nuevos campos y procedimientos para limpiar. 
